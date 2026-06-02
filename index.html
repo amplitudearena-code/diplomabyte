@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DiplomaByte — AI Powered Learning for Computer Students</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Orbitron:wght@500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ============ THEME TOKENS ============ */
+:root{
+  --font-en:'Inter','Hind Siliguri',sans-serif;
+  --font-bn:'Hind Siliguri','Noto Sans Bengali',sans-serif;
+  --font-display:'Outfit',sans-serif;
+  --radius:14px;
+  --transition:.35s cubic-bezier(.4,0,.2,1);
+}
+/* Light */
+[data-theme="light"]{
+  --bg:#f5f8fb; --surface:#ffffff; --surface-2:#eef3f8;
+  --text:#0d1b2a; --text-muted:#5b6b7d; --border:#e1e8f0;
+  --accent:#0d9488; --accent-2:#0891b2; --accent-soft:#ccfbf1;
+  --shadow:0 2px 8px rgba(13,27,42,.06);
+  --card-radius:14px;
+  --display-font:var(--font-display);
+}
+/* Dark */
+[data-theme="dark"]{
+  --bg:#0f1419; --surface:#1a2028; --surface-2:#232b35;
+  --text:#e6edf3; --text-muted:#8b96a5; --border:#2a3340;
+  --accent:#2dd4bf; --accent-2:#22d3ee; --accent-soft:#134e4a;
+  --shadow:0 2px 12px rgba(0,0,0,.4);
+  --card-radius:14px;
+  --display-font:var(--font-display);
+}
+/* Futuristic */
+[data-theme="futuristic"]{
+  --bg:#03040a; --surface:rgba(10,14,30,.7); --surface-2:rgba(20,25,50,.6);
+  --text:#e0f7ff; --text-muted:#7a8fb8; --border:rgba(0,229,255,.25);
+  --accent:#00e5ff; --accent-2:#b14dff; --accent-soft:rgba(0,229,255,.15);
+  --shadow:0 0 24px rgba(0,229,255,.18),0 0 1px rgba(177,77,255,.4);
+  --card-radius:8px;
+  --display-font:'Orbitron',sans-serif;
+}
+[data-theme="futuristic"] body{
+  background:
+    radial-gradient(circle at 20% 10%,rgba(0,229,255,.12),transparent 40%),
+    radial-gradient(circle at 85% 80%,rgba(177,77,255,.15),transparent 45%),
+    #03040a;
+}
+/* Crayon */
+[data-theme="crayon"]{
+  --bg:#fff9f5; --surface:#ffffff; --surface-2:#fff0e8;
+  --text:#2d1b3d; --text-muted:#7a5c8a; --border:#ff6b9d;
+  --accent:#e91e63; --accent-2:#ff9800; --accent-soft:#ffe0ec;
+  --shadow:4px 4px 0 #2d1b3d;
+  --card-radius:22px;
+  --display-font:'Caveat',cursive;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-en);
+  background:var(--bg);color:var(--text);
+  min-height:100vh;line-height:1.5;
+  transition:background var(--transition),color var(--transition);
+  font-size:14px;
+}
+:lang(bn),.bn{font-family:var(--font-bn)}
+h1,h2,h3,.display{font-family:var(--display-font);letter-spacing:-.01em}
+
+/* ============ LAYOUT ============ */
+.app{display:grid;grid-template-columns:240px 1fr 320px;gap:20px;max-width:1400px;margin:0 auto;padding:20px;padding-bottom:100px}
+@media(max-width:1100px){.app{grid-template-columns:1fr;padding:12px;padding-bottom:90px}.sidebar-left,.sidebar-right{display:none}}
+
+/* ============ TOP BAR ============ */
+.topbar{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;gap:16px;backdrop-filter:blur(10px)}
+[data-theme="futuristic"] .topbar{background:rgba(10,14,30,.85);box-shadow:0 0 20px rgba(0,229,255,.1)}
+[data-theme="crayon"] .topbar{border-bottom:3px solid var(--border)}
+.logo{font-family:var(--display-font);font-weight:800;font-size:20px;color:var(--accent);display:flex;align-items:center;gap:8px}
+.logo-mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;font-weight:800}
+[data-theme="crayon"] .logo-mark{border:2px solid var(--text);border-radius:50%}
+.tagline{font-size:11px;color:var(--text-muted);font-weight:400;letter-spacing:.02em}
+
+/* Search */
+.search-wrap{flex:1;max-width:560px;position:relative}
+.search-input{width:100%;padding:10px 14px 10px 38px;border-radius:24px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:inherit;font-size:13px;outline:none;transition:var(--transition)}
+.search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+[data-theme="crayon"] .search-input{border:2.5px solid var(--text);border-radius:18px}
+
+.theme-switch{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:20px;border:1px solid var(--border)}
+.theme-btn{border:none;background:transparent;color:var(--text-muted);padding:6px 10px;border-radius:16px;cursor:pointer;font-size:11px;font-weight:600;transition:var(--transition);font-family:inherit}
+.theme-btn.active{background:var(--accent);color:#fff}
+[data-theme="futuristic"] .theme-btn.active{box-shadow:0 0 10px var(--accent)}
+
+/* ============ LEFT SIDEBAR / NAV TABS ============ */
+.sidebar-left .nav-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--card-radius);padding:8px;box-shadow:var(--shadow);position:sticky;top:80px}
+[data-theme="crayon"] .sidebar-left .nav-card{border:2.5px solid var(--text)}
+.nav-tab{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;color:var(--text);text-decoration:none;font-size:13px;font-weight:500;cursor:pointer;transition:var(--transition);border:none;background:transparent;width:100%;text-align:left;font-family:inherit}
+.nav-tab:hover{background:var(--surface-2)}
+.nav-tab.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+[data-theme="futuristic"] .nav-tab.active{background:rgba(0,229,255,.15);box-shadow:inset 0 0 0 1px var(--accent);text-shadow:0 0 8px var(--accent)}
+[data-theme="crayon"] .nav-tab.active{background:var(--accent);color:#fff;transform:rotate(-1deg)}
+.nav-tab .icon{font-size:18px;width:24px;text-align:center}
+
+/* Horizontal scroll tabs for mobile/top */
+.tab-scroller{display:none;overflow-x:auto;gap:8px;padding:10px 12px;background:var(--surface);border-bottom:1px solid var(--border);scrollbar-width:none}
+.tab-scroller::-webkit-scrollbar{display:none}
+@media(max-width:1100px){.tab-scroller{display:flex}}
+.tab-scroller .nav-tab{flex:0 0 auto;padding:8px 14px;border-radius:20px;background:var(--surface-2)}
+
+/* ============ BANNER ============ */
+.banner{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:var(--card-radius);padding:24px;color:#fff;position:relative;overflow:hidden;margin-bottom:16px;box-shadow:var(--shadow)}
+[data-theme="crayon"] .banner{border:3px solid var(--text);background:repeating-linear-gradient(45deg,var(--accent),var(--accent) 20px,var(--accent-2) 20px,var(--accent-2) 40px)}
+[data-theme="futuristic"] .banner{background:linear-gradient(135deg,rgba(0,229,255,.2),rgba(177,77,255,.2));border:1px solid var(--accent);backdrop-filter:blur(10px)}
+.banner h1{font-size:22px;margin-bottom:4px}
+.banner .sub{font-size:13px;opacity:.95;margin-bottom:14px}
+.banner-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;align-items:center;margin-bottom:12px}
+.online-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;margin-right:4px;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.5}}
+.banner-actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{padding:8px 14px;border-radius:8px;border:none;font-family:inherit;font-weight:600;font-size:12px;cursor:pointer;transition:var(--transition);display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:#fff;color:var(--accent)}
+.btn-ghost{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn:hover{transform:translateY(-1px)}
+[data-theme="crayon"] .btn{border-radius:14px;border:2px solid var(--text)}
+.semester-badge{background:rgba(255,255,255,.25);padding:4px 10px;border-radius:20px;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.3)}
+
+/* ============ FILTER CHIPS ============ */
+.filter-chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none;margin-bottom:8px}
+.filter-chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:6px 14px;border-radius:20px;background:var(--surface);border:1px solid var(--border);color:var(--text-muted);font-size:12px;font-weight:600;cursor:pointer;transition:var(--transition);font-family:inherit}
+.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+[data-theme="futuristic"] .chip.active{box-shadow:0 0 12px var(--accent)}
+[data-theme="crayon"] .chip{border:2px solid var(--text);border-radius:16px}
+[data-theme="crayon"] .chip.active{transform:rotate(-2deg)}
+
+/* ============ CARDS ============ */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--card-radius);padding:16px;margin-bottom:14px;box-shadow:var(--shadow);transition:var(--transition)}
+[data-theme="futuristic"] .card{backdrop-filter:blur(12px);border:1px solid var(--border);background:var(--surface)}
+[data-theme="futuristic"] .card:hover{box-shadow:0 0 24px rgba(0,229,255,.25);border-color:var(--accent)}
+[data-theme="crayon"] .card{border:2.5px solid var(--text)}
+[data-theme="crayon"] .card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--text)}
+
+/* Composer */
+.composer-row{display:flex;gap:10px;align-items:flex-start}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;font-weight:700;flex-shrink:0;font-size:14px}
+[data-theme="crayon"] .avatar{border:2px solid var(--text)}
+.composer textarea{width:100%;min-height:60px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:inherit;font-size:14px;resize:vertical;outline:none;transition:var(--transition)}
+.composer textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.composer-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{padding:4px 10px;border-radius:14px;background:var(--surface-2);color:var(--text-muted);font-size:11px;cursor:pointer;border:1px solid var(--border);transition:var(--transition);font-family:inherit}
+.tag:hover,.tag.selected{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.composer-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.subject-select{padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:inherit;font-size:12px;cursor:pointer}
+.attach-btns{display:flex;gap:4px}
+.icon-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);cursor:pointer;display:grid;place-items:center;font-size:14px;transition:var(--transition)}
+.icon-btn:hover{color:var(--accent);border-color:var(--accent)}
+.anon-toggle{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);cursor:pointer;margin-left:auto}
+.toggle-switch{width:32px;height:18px;background:var(--border);border-radius:10px;position:relative;transition:var(--transition)}
+.toggle-switch::after{content:"";position:absolute;width:14px;height:14px;background:#fff;border-radius:50%;top:2px;left:2px;transition:var(--transition)}
+.anon-toggle input{display:none}
+.anon-toggle input:checked + .toggle-switch{background:var(--accent)}
+.anon-toggle input:checked + .toggle-switch::after{left:16px}
+.btn-post{background:var(--accent);color:#fff;padding:8px 16px;border-radius:10px}
+[data-theme="futuristic"] .btn-post{box-shadow:0 0 14px var(--accent)}
+
+/* Post */
+.post-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;position:relative}
+.post-author{font-weight:600;font-size:14px}
+.post-meta{font-size:12px;color:var(--text-muted)}
+.subject-badge{padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.02em}
+.sb-computer{background:#dbeafe;color:#1e40af}
+.sb-math{background:#fef3c7;color:#92400e}
+.sb-physics{background:#e0e7ff;color:#3730a3}
+.sb-english{background:#fce7f3;color:#9f1239}
+.sb-bengali{background:#dcfce7;color:#166534}
+[data-theme="dark"] .subject-badge,[data-theme="futuristic"] .subject-badge{filter:brightness(.85) contrast(1.2);background-blend-mode:multiply}
+.post-type{position:absolute;top:0;right:0;padding:4px 10px;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:700}
+.verified-badge{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#fff;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.post-body{font-size:14px;line-height:1.6;margin:6px 0 12px}
+.post-body .title{font-size:16px;font-weight:700;display:block;margin-bottom:6px}
+.helpful-score{display:flex;align-items:center;gap:6px;font-size:12px;color:#16a34a;font-weight:600;margin:8px 0;padding:6px 10px;background:#dcfce7;border-radius:8px;width:fit-content}
+[data-theme="dark"] .helpful-score,[data-theme="futuristic"] .helpful-score{background:rgba(34,197,94,.15)}
+
+/* Reactions */
+.reaction-summary{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:10px 0;font-size:12px;color:var(--text-muted)}
+.reaction-summary span{display:inline-flex;align-items:center;gap:3px}
+.reaction-bar{display:flex;flex-wrap:wrap;gap:4px;padding-top:8px}
+.react-btn{position:relative;background:transparent;border:1px solid transparent;border-radius:18px;padding:6px 10px;cursor:pointer;font-family:inherit;font-size:12px;color:var(--text-muted);display:inline-flex;align-items:center;gap:4px;transition:var(--transition)}
+.react-btn:hover{background:var(--surface-2);color:var(--accent);border-color:var(--border);transform:translateY(-1px)}
+.react-btn.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.react-btn .emoji{font-size:16px;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.react-btn:active .emoji{transform:scale(1.5)}
+.react-btn[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:3px 8px;border-radius:6px;font-size:11px;white-space:nowrap;z-index:5}
+.helpful-mark{margin-left:auto;background:transparent;border:1px solid var(--accent);color:var(--accent);padding:6px 12px;border-radius:18px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;transition:var(--transition)}
+.helpful-mark:hover{background:var(--accent);color:#fff}
+
+.post-actions{display:flex;gap:4px;margin-top:8px}
+.action-btn{flex:1;padding:8px;background:transparent;border:none;color:var(--text-muted);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;border-radius:8px;transition:var(--transition);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.action-btn:hover{background:var(--surface-2);color:var(--accent)}
+
+/* Comments */
+.comments{margin-top:10px;display:none;padding-top:10px;border-top:1px solid var(--border)}
+.comments.open{display:block;animation:slideDown .25s ease}
+@keyframes slideDown{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.comment{display:flex;gap:8px;margin:8px 0}
+.comment-bubble{background:var(--surface-2);padding:8px 12px;border-radius:14px;flex:1}
+.comment .author{font-weight:600;font-size:12px}
+.comment .body{font-size:13px;margin-top:2px}
+.comment-input{display:flex;gap:8px;margin-top:10px}
+.comment-input input{flex:1;padding:8px 12px;border-radius:18px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:inherit;font-size:13px;outline:none}
+
+/* ============ RIGHT SIDEBAR ============ */
+.sidebar-right .card{margin-bottom:14px}
+.section-title{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.streak-num{font-size:32px;font-weight:800;color:var(--accent);font-family:var(--display-font);line-height:1}
+.streak-label{font-size:11px;color:var(--text-muted);margin-bottom:10px}
+.heatmap{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.day{aspect-ratio:1;border-radius:4px;background:var(--surface-2);position:relative}
+.day.active{background:var(--accent)}
+.day.med{background:var(--accent-soft)}
+[data-theme="crayon"] .day{border-radius:50%}
+
+.progress-row{margin:10px 0}
+.progress-row .label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.progress-bar{height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:3px;transition:width 1s ease}
+
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge-item{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--accent-soft),var(--accent));display:grid;place-items:center;font-size:20px;cursor:pointer;transition:var(--transition)}
+.badge-item:hover{transform:scale(1.1) rotate(10deg)}
+[data-theme="crayon"] .badge-item{border:2px solid var(--text)}
+
+.event-card{padding:10px;background:var(--surface-2);border-radius:8px;margin-bottom:8px;border-left:3px solid var(--accent)}
+.event-card .date{font-size:11px;color:var(--accent);font-weight:700}
+.event-card .title{font-size:13px;font-weight:600;margin-top:2px}
+
+/* ============ BOTTOM NAV (MOBILE) ============ */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:8px 12px;z-index:60;justify-content:space-around;align-items:center;transition:transform .3s ease;box-shadow:0 -2px 12px rgba(0,0,0,.08)}
+.bottom-nav.hidden{transform:translateY(100%)}
+@media(max-width:1100px){.bottom-nav{display:flex}}
+[data-theme="futuristic"] .bottom-nav{background:rgba(10,14,30,.95);box-shadow:0 -2px 20px rgba(0,229,255,.2)}
+[data-theme="crayon"] .bottom-nav{border-top:3px solid var(--text)}
+.bn-item{flex:1;background:transparent;border:none;color:var(--text-muted);font-family:inherit;font-size:10px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px;transition:var(--transition)}
+.bn-item .icon{font-size:18px}
+.bn-item.active{color:var(--accent)}
+.bn-post{background:var(--accent);color:#fff;width:52px;height:52px;border-radius:50%;margin-top:-22px;box-shadow:0 6px 14px var(--accent-soft),0 0 0 4px var(--surface);font-size:24px;display:grid;place-items:center}
+[data-theme="futuristic"] .bn-post{box-shadow:0 0 20px var(--accent),0 0 0 4px var(--surface)}
+[data-theme="crayon"] .bn-post{border:3px solid var(--text)}
+
+/* Misc */
+.flex{display:flex}.gap-2{gap:8px}.between{justify-content:space-between}.center{align-items:center}
+.muted{color:var(--text-muted);font-size:12px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <div class="logo-mark">DB</div>
+    <div>
+      <div>DiplomaByte</div>
+      <div class="tagline">AI Powered Learning for Computer Students</div>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" placeholder="Search topics, subjects, experts, resources..." />
+  </div>
+  <div class="theme-switch" role="tablist">
+    <button class="theme-btn active" data-set="light">Light</button>
+    <button class="theme-btn" data-set="dark">Dark</button>
+    <button class="theme-btn" data-set="futuristic">Future</button>
+    <button class="theme-btn" data-set="crayon">Crayon</button>
+  </div>
+</header>
+
+<nav class="tab-scroller">
+  <button class="nav-tab active"><span class="icon">🗣️</span>Class Feed</button>
+  <button class="nav-tab"><span class="icon">📖</span>Study Groups</button>
+  <button class="nav-tab"><span class="icon">🎓</span>Expert Q&A</button>
+  <button class="nav-tab"><span class="icon">📂</span>Resources</button>
+  <button class="nav-tab"><span class="icon">👥</span>Study Partners</button>
+</nav>
+
+<div class="app">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar-left">
+    <div class="nav-card">
+      <button class="nav-tab active"><span class="icon">🗣️</span>Class Feed</button>
+      <button class="nav-tab"><span class="icon">📖</span>Study Groups</button>
+      <button class="nav-tab"><span class="icon">🎓</span>Expert Q&A</button>
+      <button class="nav-tab"><span class="icon">📂</span>Resources</button>
+      <button class="nav-tab"><span class="icon">👥</span>Study Partners</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <!-- Banner -->
+    <section class="banner">
+      <h1>DiplomaByte Students Community</h1>
+      <p class="sub">Learn Together. Grow Together. Succeed Together.</p>
+      <div class="banner-meta">
+        <span>👥 248 Members</span>
+        <span><span class="online-dot"></span>34 Online Now</span>
+        <span class="semester-badge">📅 7th Semester</span>
+      </div>
+      <div class="banner-actions">
+        <button class="btn btn-primary">✉️ Invite Classmates</button>
+        <button class="btn btn-ghost">⚙️ Manage Community</button>
+        <button class="btn btn-ghost">🛡️ Community Admin</button>
+      </div>
+    </section>
+
+    <!-- Filter chips -->
+    <div class="filter-chips" role="tablist">
+      <button class="chip active">All</button>
+      <button class="chip">Questions</button>
+      <button class="chip">Resources</button>
+      <button class="chip">Expert Answers</button>
+      <button class="chip">My Posts</button>
+    </div>
+
+    <!-- Composer -->
+    <div class="card composer">
+      <div class="composer-row">
+        <div class="avatar">R</div>
+        <div style="flex:1">
+          <textarea placeholder="Share a question, resource, or insight with your class..."></textarea>
+          <div class="composer-tags">
+            <span class="tag">#Question</span>
+            <span class="tag selected">#Resource</span>
+            <span class="tag">#Tip</span>
+            <span class="tag">#Project</span>
+            <span class="tag">#Discussion</span>
+            <span class="tag">#HelpNeeded</span>
+          </div>
+          <div class="composer-controls">
+            <select class="subject-select">
+              <option>Subject…</option>
+              <option>Mathematics</option><option>Physics</option><option selected>Computer</option>
+              <option>English</option><option>Bengali</option><option>Workshop</option><option>Other</option>
+            </select>
+            <div class="attach-btns">
+              <button class="icon-btn" title="Attach file">📎</button>
+              <button class="icon-btn" title="Image">🖼️</button>
+              <button class="icon-btn" title="Video">🎥</button>
+              <button class="icon-btn" title="PDF">📄</button>
+            </div>
+            <label class="anon-toggle">
+              <input type="checkbox"/><span class="toggle-switch"></span>Post Anonymously
+            </label>
+            <button class="btn btn-post">Share with Class →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== POSTS ========== -->
+
+    <!-- Post 1: Expert Answer -->
+    <article class="card post">
+      <div class="post-head">
+        <div class="avatar" style="background:linear-gradient(135deg,#fbbf24,#f59e0b)">EX</div>
+        <div style="flex:1">
+          <div class="post-author">Engr. Rashedul Islam <span class="verified-badge">✅ Verified Expert</span></div>
+          <div class="post-meta">Instructor · CSE Dept · 2h ago</div>
+        </div>
+        <div class="post-type">🎓 Expert Answer</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <span class="subject-badge sb-computer">Computer</span>
+      </div>
+      <div class="post-body">
+        <span class="title">Binary Tree traversal — কোন order কখন use করবে?</span>
+        Pre-order (Root → Left → Right) is used for copying trees and prefix expressions. In-order gives sorted output for BSTs. Post-order (Left → Right → Root) is best for deletion and postfix expressions. <span class="bn">পরীক্ষায় BST থেকে sorted list দরকার হলে in-order traversal use করো।</span>
+      </div>
+      <div class="helpful-score">✅ Helpful to 47 students</div>
+      <div class="reaction-summary">
+        <span>📚 23</span><span>💡 47</span><span>⭐ 12</span><span>🤔 4</span><span>🙌 18</span>
+      </div>
+      <div class="reaction-bar">
+        <button class="react-btn active" data-tip="Study"><span class="emoji">📚</span>23</button>
+        <button class="react-btn" data-tip="Helpful"><span class="emoji">💡</span>47</button>
+        <button class="react-btn" data-tip="Inspiring"><span class="emoji">⭐</span>12</button>
+        <button class="react-btn" data-tip="Thinking"><span class="emoji">🤔</span>4</button>
+        <button class="react-btn" data-tip="Agree"><span class="emoji">🙌</span>18</button>
+        <button class="react-btn" data-tip="Mind-blown"><span class="emoji">🔥</span>9</button>
+        <button class="helpful-mark">✅ Mark as Helpful</button>
+      </div>
+      <div class="post-actions">
+        <button class="action-btn">😊 Respond</button>
+        <button class="action-btn toggle-comments">💬 Discuss (12)</button>
+        <button class="action-btn">🔖 Save</button>
+      </div>
+      <div class="comments">
+        <div class="comment"><div class="avatar" style="width:32px;height:32px;font-size:11px">SA</div>
+          <div class="comment-bubble"><div class="author">Sadia Akter</div><div class="body">Sir, post-order এ deletion কেন best?</div></div>
+        </div>
+        <div class="comment"><div class="avatar" style="width:32px;height:32px;font-size:11px">RA</div>
+          <div class="comment-bubble"><div class="author">Rafiq Ahmed</div><div class="body bn">খুব কাজের explanation, ধন্যবাদ স্যার!</div></div>
+        </div>
+        <div class="comment-input"><input placeholder="Write a thoughtful response..."/><button class="btn btn-post">Send</button></div>
+      </div>
+    </article>
+
+    <!-- Post 2: Question -->
+    <article class="card post">
+      <div class="post-head">
+        <div class="avatar">NH</div>
+        <div style="flex:1">
+          <div class="post-author">Nusrat Hossain</div>
+          <div class="post-meta">5th Semester · 4h ago · Anonymous off</div>
+        </div>
+        <div class="post-type">❓ Question</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <span class="subject-badge sb-math">Math</span>
+        <span class="subject-badge sb-physics">Physics</span>
+      </div>
+      <div class="post-body">
+        <span class="title">Laplace Transform এর practical use কোথায়?</span>
+        <span class="bn">আমাদের সিলেবাসে আছে কিন্তু বুঝতে পারছি না real-world এ কোথায় apply হয়। কেউ একটু example দিয়ে বুঝিয়ে দিবেন?</span>
+      </div>
+      <div class="helpful-score">✅ Helpful to 8 students</div>
+      <div class="reaction-summary"><span>🤔 14</span><span>💡 8</span><span>📚 5</span></div>
+      <div class="reaction-bar">
+        <button class="react-btn" data-tip="Study"><span class="emoji">📚</span>5</button>
+        <button class="react-btn" data-tip="Helpful"><span class="emoji">💡</span>8</button>
+        <button class="react-btn" data-tip="Inspiring"><span class="emoji">⭐</span>1</button>
+        <button class="react-btn active" data-tip="Thinking"><span class="emoji">🤔</span>14</button>
+        <button class="react-btn" data-tip="Agree"><span class="emoji">🙌</span>3</button>
+        <button class="react-btn" data-tip="Mind-blown"><span class="emoji">🔥</span>0</button>
+        <button class="helpful-mark">✅ Mark as Helpful</button>
+      </div>
+      <div class="post-actions">
+        <button class="action-btn">😊 Respond</button>
+        <button class="action-btn toggle-comments">💬 Discuss (6)</button>
+        <button class="action-btn">🔖 Save</button>
+      </div>
+      <div class="comments"></div>
+    </article>
+
+    <!-- Post 3: Resource -->
+    <article class="card post">
+      <div class="post-head">
+        <div class="avatar">TM</div>
+        <div style="flex:1">
+          <div class="post-author">Tahmid Mahir</div>
+          <div class="post-meta">6th Semester · Yesterday</div>
+        </div>
+        <div class="post-type">📚 Resource</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <span class="subject-badge sb-computer">Computer</span>
+      </div>
+      <div class="post-body">
+        <span class="title">Data Structures Complete Note (PDF) — BTEB 7th Sem</span>
+        Stack, Queue, Linked List, Tree, Graph — সব topic covered with examples. <strong>📄 ds-notes-bteb.pdf · 4.2 MB</strong>
+      </div>
+      <div class="helpful-score">✅ Helpful to 89 students</div>
+      <div class="reaction-summary"><span>📚 89</span><span>🙌 41</span><span>⭐ 22</span></div>
+      <div class="reaction-bar">
+        <button class="react-btn active" data-tip="Study"><span class="emoji">📚</span>89</button>
+        <button class="react-btn" data-tip="Helpful"><span class="emoji">💡</span>34</button>
+        <button class="react-btn" data-tip="Inspiring"><span class="emoji">⭐</span>22</button>
+        <button class="react-btn" data-tip="Thinking"><span class="emoji">🤔</span>2</button>
+        <button class="react-btn" data-tip="Agree"><span class="emoji">🙌</span>41</button>
+        <button class="react-btn" data-tip="Mind-blown"><span class="emoji">🔥</span>17</button>
+        <button class="helpful-mark">✅ Mark as Helpful</button>
+      </div>
+      <div class="post-actions">
+        <button class="action-btn">😊 Respond</button>
+        <button class="action-btn toggle-comments">💬 Discuss (24)</button>
+        <button class="action-btn">⬇️ Download</button>
+      </div>
+      <div class="comments"></div>
+    </article>
+
+    <!-- Post 4: Tip -->
+    <article class="card post">
+      <div class="post-head">
+        <div class="avatar">FA</div>
+        <div style="flex:1">
+          <div class="post-author">Farzana Akhter</div>
+          <div class="post-meta">4th Semester · 2 days ago</div>
+        </div>
+        <div class="post-type">💡 Tip</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <span class="subject-badge sb-english">English</span>
+      </div>
+      <div class="post-body">
+        <span class="title">Viva তে English এ কথা বলার ৩টা ছোট্ট technique</span>
+        1) Short sentences use করো. 2) Filler word ("um", "uh") কমাও. 3) <span class="bn">কঠিন word এর বদলে সহজ word use করো — confidence বাড়বে।</span>
+      </div>
+      <div class="helpful-score">✅ Helpful to 31 students</div>
+      <div class="reaction-summary"><span>💡 31</span><span>⭐ 18</span><span>🔥 12</span></div>
+      <div class="reaction-bar">
+        <button class="react-btn" data-tip="Study"><span class="emoji">📚</span>4</button>
+        <button class="react-btn active" data-tip="Helpful"><span class="emoji">💡</span>31</button>
+        <button class="react-btn" data-tip="Inspiring"><span class="emoji">⭐</span>18</button>
+        <button class="react-btn" data-tip="Thinking"><span class="emoji">🤔</span>1</button>
+        <button class="react-btn" data-tip="Agree"><span class="emoji">🙌</span>9</button>
+        <button class="react-btn" data-tip="Mind-blown"><span class="emoji">🔥</span>12</button>
+        <button class="helpful-mark">✅ Mark as Helpful</button>
+      </div>
+      <div class="post-actions">
+        <button class="action-btn">😊 Respond</button>
+        <button class="action-btn toggle-comments">💬 Discuss (9)</button>
+        <button class="action-btn">🔖 Save</button>
+      </div>
+      <div class="comments"></div>
+    </article>
+
+    <!-- Post 5: Discussion -->
+    <article class="card post">
+      <div class="post-head">
+        <div class="avatar">SR</div>
+        <div style="flex:1">
+          <div class="post-author">Shakib Rahman</div>
+          <div class="post-meta">7th Semester · 3 days ago</div>
+        </div>
+        <div class="post-type">💬 Discussion</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <span class="subject-badge sb-computer">Computer</span>
+        <span class="subject-badge sb-bengali">Workshop</span>
+      </div>
+      <div class="post-body">
+        <span class="title">Final Year Project — কোন topic বেছে নেওয়া ভাল?</span>
+        <span class="bn">AI/ML based একটা project করতে চাই কিন্তু resource কম। নাকি IoT দিয়ে কিছু করব? তোমরা কী suggest করবে?</span>
+      </div>
+      <div class="helpful-score">✅ Helpful to 19 students</div>
+      <div class="reaction-summary"><span>🙌 27</span><span>💡 19</span><span>🤔 14</span></div>
+      <div class="reaction-bar">
+        <button class="react-btn" data-tip="Study"><span class="emoji">📚</span>6</button>
+        <button class="react-btn" data-tip="Helpful"><span class="emoji">💡</span>19</button>
+        <button class="react-btn" data-tip="Inspiring"><span class="emoji">⭐</span>5</button>
+        <button class="react-btn" data-tip="Thinking"><span class="emoji">🤔</span>14</button>
+        <button class="react-btn active" data-tip="Agree"><span class="emoji">🙌</span>27</button>
+        <button class="react-btn" data-tip="Mind-blown"><span class="emoji">🔥</span>3</button>
+        <button class="helpful-mark">✅ Mark as Helpful</button>
+      </div>
+      <div class="post-actions">
+        <button class="action-btn">😊 Respond</button>
+        <button class="action-btn toggle-comments">💬 Discuss (32)</button>
+        <button class="action-btn">🔖 Save</button>
+      </div>
+      <div class="comments"></div>
+    </article>
+
+  </main>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="sidebar-right">
+    <div class="card">
+      <div class="section-title">🔥 Study Streak</div>
+      <div class="streak-num">12</div>
+      <div class="streak-label">Day Streak — keep it going!</div>
+      <div class="heatmap">
+        <div class="day active"></div><div class="day active"></div><div class="day med"></div>
+        <div class="day active"></div><div class="day active"></div><div class="day active"></div>
+        <div class="day active"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">📊 My Progress</div>
+      <div class="progress-row">
+        <div class="label"><span>Computer Science</span><span>60%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="label"><span>Mathematics</span><span>45%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="label"><span>Physics</span><span>72%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="label"><span>English</span><span>83%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:83%"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">🏆 Badges Earned</div>
+      <div class="badges">
+        <div class="badge-item" title="First Post">✍️</div>
+        <div class="badge-item" title="Top Contributor">🏆</div>
+        <div class="badge-item" title="7-Day Streak">🔥</div>
+        <div class="badge-item" title="Helpful Hero">💎</div>
+        <div class="badge-item" title="Resource Sharer">📚</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">📅 Upcoming Events</div>
+      <div class="event-card">
+        <div class="date">MAY 22 · 10:00 AM</div>
+        <div class="title">Data Structures Midterm</div>
+      </div>
+      <div class="event-card">
+        <div class="date">MAY 28 · 2:00 PM</div>
+        <div class="title">FYP Proposal Submission</div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<nav class="bottom-nav" id="bottomNav">
+  <button class="bn-item active"><span class="icon">🏠</span>Home</button>
+  <button class="bn-item"><span class="icon">🔍</span>Explore</button>
+  <button class="bn-item bn-post">➕</button>
+  <button class="bn-item"><span class="icon">🔔</span>Alerts</button>
+  <button class="bn-item"><span class="icon">👤</span>Profile</button>
+</nav>
+
+<script>
+// Theme switching
+document.querySelectorAll('.theme-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.documentElement.dataset.theme=btn.dataset.set;
+    document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b===btn));
+  });
+});
+
+// Reaction click bounce + toggle
+document.querySelectorAll('.react-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll(btn.closest('.reaction-bar').children).forEach(()=>{});
+    const siblings=btn.parentElement.querySelectorAll('.react-btn');
+    siblings.forEach(s=>s.classList.remove('active'));
+    btn.classList.add('active');
+    const emoji=btn.querySelector('.emoji');
+    emoji.style.transform='scale(1.6) rotate(-12deg)';
+    setTimeout(()=>emoji.style.transform='',300);
+  });
+});
+
+// Tab activation (left + scroller + chips + bottom)
+['.nav-tab','.chip','.bn-item'].forEach(sel=>{
+  const groups=new Map();
+  document.querySelectorAll(sel).forEach(el=>{
+    const parent=el.parentElement;
+    if(!groups.has(parent))groups.set(parent,[]);
+    groups.get(parent).push(el);
+  });
+  groups.forEach(items=>{
+    items.forEach(el=>{
+      el.addEventListener('click',()=>{
+        items.forEach(i=>i.classList.remove('active'));
+        el.classList.add('active');
+      });
+    });
+  });
+});
+
+// Comments expand
+document.querySelectorAll('.toggle-comments').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const c=btn.closest('.post').querySelector('.comments');
+    c.classList.toggle('open');
+  });
+});
+
+// Bottom nav hide on scroll
+let lastY=0;const bn=document.getElementById('bottomNav');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  bn.classList.toggle('hidden',y>lastY && y>80);
+  lastY=y;
+});
+
+// Tag toggling
+document.querySelectorAll('.composer-tags .tag').forEach(t=>{
+  t.addEventListener('click',()=>t.classList.toggle('selected'));
+});
+</script>
+</body>
+</html>
